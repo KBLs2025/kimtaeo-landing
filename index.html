@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>김태오</title>
+  <meta name="description" content="김태오의 랜딩페이지입니다. 들러서 한마디 남겨주세요." />
+  <meta property="og:title" content="김태오" />
+  <meta property="og:description" content="김태오의 랜딩페이지입니다. 들러서 한마디 남겨주세요." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231f3a2e'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-weight='700'%3E태%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf8;
+      --ink: #1c1f1d;
+      --muted: #6b716c;
+      --line: #e2ddd0;
+      --accent: #1f3a2e;
+      --accent-ink: #f6f3ec;
+      --warn: #a3401f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121513;
+        --surface: #1a1e1b;
+        --ink: #eeece5;
+        --muted: #9aa19b;
+        --line: #2b312d;
+        --accent: #cfe3b4;
+        --accent-ink: #14201a;
+        --warn: #f0a184;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    a { color: inherit; }
+    .wrap { width: min(100% - 48px, 720px); margin-inline: auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      font-size: 15px;
+    }
+    .logo { font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+    header nav a { color: var(--muted); text-decoration: none; }
+    header nav a:hover { color: var(--ink); }
+
+    .hero { padding: clamp(64px, 16vh, 140px) 0 clamp(72px, 14vh, 120px); }
+    .eyebrow {
+      margin: 0 0 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(40px, 9vw, 76px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    h1 .name {
+      background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 26%, transparent) 62%);
+    }
+    .lead {
+      margin: 28px 0 40px;
+      max-width: 30em;
+      font-size: clamp(17px, 2.4vw, 20px);
+      color: var(--muted);
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button:disabled { opacity: 0.55; cursor: progress; transform: none; }
+
+    .guestbook { padding: 72px 0 96px; border-top: 1px solid var(--line); }
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4.4vw, 34px);
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+    .guestbook > p { margin: 0 0 32px; color: var(--muted); }
+
+    form {
+      display: grid;
+      gap: 12px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+    label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 400;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    input:focus-visible, textarea:focus-visible, .button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .form-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .status { margin: 0; font-size: 14px; color: var(--muted); }
+    .status.error { color: var(--warn); }
+
+    .entries { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 12px; }
+    .entries li {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .entry-name { font-weight: 700; }
+    .entry-time { flex: none; font-size: 13px; color: var(--muted); }
+    .entry-message { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .empty { margin: 32px 0 0; color: var(--muted); }
+
+    footer {
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#top">김태오</a>
+      <nav><a href="#guestbook">방명록</a></nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">KIM TAEO</p>
+        <h1>안녕하세요,<br /><span class="name">김태오</span>입니다.</h1>
+        <p class="lead">이곳은 김태오의 작은 공간입니다. 들러주셔서 고맙습니다. 가시기 전에 한마디 남겨주세요.</p>
+        <a class="button" href="#guestbook">방명록 남기기 <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="guestbook" id="guestbook">
+        <h2>방명록</h2>
+        <p>남겨주신 글은 이 페이지에 바로 보입니다.</p>
+
+        <form id="form" novalidate>
+          <label>
+            이름
+            <input id="name" name="name" type="text" maxlength="20" autocomplete="nickname" required />
+          </label>
+          <label>
+            한마디
+            <textarea id="message" name="message" maxlength="200" required></textarea>
+          </label>
+          <div class="form-foot">
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+            <button class="button" id="submit" type="submit">남기기</button>
+          </div>
+        </form>
+
+        <ul class="entries" id="entries" aria-label="방명록 목록"></ul>
+        <p class="empty" id="empty" hidden>아직 남겨진 글이 없습니다. 첫 번째로 남겨보세요.</p>
+      </section>
+    </main>
+
+    <footer>© 2026 김태오</footer>
+  </div>
+
+  <script>
+    // Supabase 게시용(publishable) 키는 브라우저에 공개해도 되는 키입니다.
+    // 실제 접근 범위는 데이터베이스의 RLS 정책이 정합니다 (supabase/migrations 참고).
+    const SUPABASE_URL = "https://tglpfyvarpgnpwoumjjz.supabase.co";
+    const SUPABASE_KEY = "sb_publishable__DNC6EU2XUI4wYe81kgKJw_NLbyomwv";
+    const ENDPOINT = SUPABASE_URL + "/rest/v1/guestbook";
+
+    const form = document.getElementById("form");
+    const nameInput = document.getElementById("name");
+    const messageInput = document.getElementById("message");
+    const submitButton = document.getElementById("submit");
+    const statusEl = document.getElementById("status");
+    const entriesEl = document.getElementById("entries");
+    const emptyEl = document.getElementById("empty");
+
+    const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeStyle: "short" });
+
+    function setStatus(text, isError) {
+      statusEl.textContent = text;
+      statusEl.classList.toggle("error", Boolean(isError));
+    }
+
+    function renderEntry(entry) {
+      const li = document.createElement("li");
+      const head = document.createElement("div");
+      head.className = "entry-head";
+
+      const name = document.createElement("span");
+      name.className = "entry-name";
+      name.textContent = entry.name;
+
+      const time = document.createElement("time");
+      time.className = "entry-time";
+      time.dateTime = entry.created_at;
+      time.textContent = dateFormat.format(new Date(entry.created_at));
+
+      const message = document.createElement("p");
+      message.className = "entry-message";
+      message.textContent = entry.message;
+
+      head.append(name, time);
+      li.append(head, message);
+      return li;
+    }
+
+    async function loadEntries() {
+      try {
+        const res = await fetch(
+          ENDPOINT + "?select=id,name,message,created_at&order=created_at.desc&limit=30",
+          { headers: { apikey: SUPABASE_KEY } }
+        );
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const entries = await res.json();
+        entriesEl.replaceChildren(...entries.map(renderEntry));
+        emptyEl.hidden = entries.length > 0;
+      } catch (err) {
+        console.error(err);
+        emptyEl.hidden = true;
+        setStatus("방명록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.", true);
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!name) { setStatus("이름을 적어주세요.", true); nameInput.focus(); return; }
+      if (!message) { setStatus("한마디를 적어주세요.", true); messageInput.focus(); return; }
+
+      submitButton.disabled = true;
+      setStatus("남기는 중…");
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_KEY,
+            "Content-Type": "application/json",
+            Prefer: "return=representation",
+          },
+          body: JSON.stringify({ name, message }),
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const [saved] = await res.json();
+        entriesEl.prepend(renderEntry(saved));
+        emptyEl.hidden = true;
+        messageInput.value = "";
+        setStatus("남겨주셔서 고맙습니다.");
+      } catch (err) {
+        console.error(err);
+        setStatus("저장하지 못했습니다. 잠시 후 다시 시도해 주세요.", true);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    loadEntries();
+  </script>
+</body>
+</html>
